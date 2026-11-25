@@ -4,7 +4,7 @@
  * This source code is licensed under the MIT license found in the
  * LICENSE file in the root directory of this source tree.
  *
- * @generated SignedSource<<44185d291de75775e5b1b41fc6aacb8c>>
+ * @generated SignedSource<<c00f7c0b88b8412d4febd2cb7aae2932>>
  */
 
 /**
@@ -88,6 +88,10 @@ bool ReactNativeFeatureFlags::enableAliasedTextRoleInheritance() {
 
 bool ReactNativeFeatureFlags::enableAndroidTextMeasurementOptimizations() {
   return getAccessor().enableAndroidTextMeasurementOptimizations();
+}
+
+bool ReactNativeFeatureFlags::enableAnimatedPropsInLayoutReads() {
+  return getAccessor().enableAnimatedPropsInLayoutReads();
 }
 
 bool ReactNativeFeatureFlags::enableAsyncDiskCacheCheckInMultiSourceImageAndroid() {

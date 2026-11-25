@@ -4,7 +4,7 @@
  * This source code is licensed under the MIT license found in the
  * LICENSE file in the root directory of this source tree.
  *
- * @generated SignedSource<<3f0de97f1127a4c958beb355dd89aa49>>
+ * @generated SignedSource<<2c8030cc955301e5d553d809fc81f142>>
  */
 
 /**
@@ -91,6 +91,10 @@ class ReactNativeFeatureFlagsDefaults : public ReactNativeFeatureFlagsProvider {
 
   bool enableAndroidTextMeasurementOptimizations() override {
     return true;
+  }
+
+  bool enableAnimatedPropsInLayoutReads() override {
+    return false;
   }
 
   bool enableAsyncDiskCacheCheckInMultiSourceImageAndroid() override {

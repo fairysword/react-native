@@ -4,7 +4,7 @@
  * This source code is licensed under the MIT license found in the
  * LICENSE file in the root directory of this source tree.
  *
- * @generated SignedSource<<9d8b1c429f086297c38b67f8db77c566>>
+ * @generated SignedSource<<7937d5df89f0f33fbcd906b460ec3fe7>>
  */
 
 /**
@@ -69,6 +69,8 @@ class NativeReactNativeFeatureFlags
   bool enableAliasedTextRoleInheritance(jsi::Runtime& runtime);
 
   bool enableAndroidTextMeasurementOptimizations(jsi::Runtime& runtime);
+
+  bool enableAnimatedPropsInLayoutReads(jsi::Runtime& runtime);
 
   bool enableAsyncDiskCacheCheckInMultiSourceImageAndroid(jsi::Runtime& runtime);
 

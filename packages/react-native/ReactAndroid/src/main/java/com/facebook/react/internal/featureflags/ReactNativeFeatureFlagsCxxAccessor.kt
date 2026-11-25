@@ -4,7 +4,7 @@
  * This source code is licensed under the MIT license found in the
  * LICENSE file in the root directory of this source tree.
  *
- * @generated SignedSource<<6b668cbb1ef60126d7e08b2d853b1262>>
+ * @generated SignedSource<<33d6a430a3a271d323f3b2bccc0fada4>>
  */
 
 /**
@@ -36,6 +36,7 @@ internal class ReactNativeFeatureFlagsCxxAccessor : ReactNativeFeatureFlagsAcces
   private var enableAccumulatedUpdatesInRawPropsAndroidCache: Boolean? = null
   private var enableAliasedTextRoleInheritanceCache: Boolean? = null
   private var enableAndroidTextMeasurementOptimizationsCache: Boolean? = null
+  private var enableAnimatedPropsInLayoutReadsCache: Boolean? = null
   private var enableAsyncDiskCacheCheckInMultiSourceImageAndroidCache: Boolean? = null
   private var enableBridgelessArchitectureCache: Boolean? = null
   private var enableCppPropsIteratorSetterCache: Boolean? = null
@@ -264,6 +265,15 @@ internal class ReactNativeFeatureFlagsCxxAccessor : ReactNativeFeatureFlagsAcces
     if (cached == null) {
       cached = ReactNativeFeatureFlagsCxxInterop.enableAndroidTextMeasurementOptimizations()
       enableAndroidTextMeasurementOptimizationsCache = cached
+    }
+    return cached
+  }
+
+  override fun enableAnimatedPropsInLayoutReads(): Boolean {
+    var cached = enableAnimatedPropsInLayoutReadsCache
+    if (cached == null) {
+      cached = ReactNativeFeatureFlagsCxxInterop.enableAnimatedPropsInLayoutReads()
+      enableAnimatedPropsInLayoutReadsCache = cached
     }
     return cached
   }

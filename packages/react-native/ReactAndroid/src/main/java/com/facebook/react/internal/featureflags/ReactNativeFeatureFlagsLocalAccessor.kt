@@ -4,7 +4,7 @@
  * This source code is licensed under the MIT license found in the
  * LICENSE file in the root directory of this source tree.
  *
- * @generated SignedSource<<ba5e55492e7f521229dd62ac1274924e>>
+ * @generated SignedSource<<0de5b4bcdcae49240ce587631c8b8683>>
  */
 
 /**
@@ -40,6 +40,7 @@ internal class ReactNativeFeatureFlagsLocalAccessor : ReactNativeFeatureFlagsAcc
   private var enableAccumulatedUpdatesInRawPropsAndroidCache: Boolean? = null
   private var enableAliasedTextRoleInheritanceCache: Boolean? = null
   private var enableAndroidTextMeasurementOptimizationsCache: Boolean? = null
+  private var enableAnimatedPropsInLayoutReadsCache: Boolean? = null
   private var enableAsyncDiskCacheCheckInMultiSourceImageAndroidCache: Boolean? = null
   private var enableBridgelessArchitectureCache: Boolean? = null
   private var enableCppPropsIteratorSetterCache: Boolean? = null
@@ -284,6 +285,16 @@ internal class ReactNativeFeatureFlagsLocalAccessor : ReactNativeFeatureFlagsAcc
       cached = currentProvider.enableAndroidTextMeasurementOptimizations()
       accessedFeatureFlags.add("enableAndroidTextMeasurementOptimizations")
       enableAndroidTextMeasurementOptimizationsCache = cached
+    }
+    return cached
+  }
+
+  override fun enableAnimatedPropsInLayoutReads(): Boolean {
+    var cached = enableAnimatedPropsInLayoutReadsCache
+    if (cached == null) {
+      cached = currentProvider.enableAnimatedPropsInLayoutReads()
+      accessedFeatureFlags.add("enableAnimatedPropsInLayoutReads")
+      enableAnimatedPropsInLayoutReadsCache = cached
     }
     return cached
   }
