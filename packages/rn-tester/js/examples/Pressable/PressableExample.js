@@ -12,6 +12,7 @@ import type {RNTesterModule} from '../../types/RNTesterTypes';
 
 import RNTesterText from '../../components/RNTesterText';
 import * as PressableExampleFbInternal from './PressableExampleFbInternal';
+import PressableNativeDrivenAnimationExample from './PressableNativeDrivenAnimationExample';
 import * as React from 'react';
 import {
   Alert,
@@ -694,6 +695,20 @@ const examples = [
       '<Pressable> components expose native methods like `measure`.' as string,
     render: function (): React.Node {
       return <PressableNativeMethods />;
+    },
+  },
+  {
+    title: 'Pressable with a native-driven animation',
+    name: 'native-driven-animation',
+    description: ('Reproducer from facebook/react-native#51621. While the ' +
+      'box is growing, press the blue area away from the red center with a ' +
+      'slight finger movement. onPress should fire, but on Fabric only ' +
+      'onPressIn does: Pressability measures the box from the shadow tree, ' +
+      'which still has the scale from the end of the previous animation ' +
+      'instead of the one the native driver applied to the view. With ' +
+      'enableAnimatedPropsInLayoutReads on, onPress fires.') as string,
+    render: function (): React.Node {
+      return <PressableNativeDrivenAnimationExample />;
     },
   },
   {
