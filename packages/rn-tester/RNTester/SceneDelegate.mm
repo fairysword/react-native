@@ -29,6 +29,21 @@
 #import <React/RCTDevMenu.h>
 #endif
 
+// RNTester builds with the C++ stable API enforced, and these headers are private.
+#define RN_BUILDING 1
+#import <react/featureflags/ReactNativeFeatureFlags.h>
+#import <react/featureflags/ReactNativeFeatureFlagsOverridesOSSStable.h>
+
+namespace {
+class AnimatedPropsInLayoutReadsFlags : public facebook::react::ReactNativeFeatureFlagsOverridesOSSStable {
+ public:
+  bool enableAnimatedPropsInLayoutReads() override
+  {
+    return true;
+  }
+};
+} // namespace
+
 static NSString *const kBundlePath = @"js/RNTesterApp.ios";
 
 @implementation SceneDelegate
@@ -57,6 +72,13 @@ static NSString *const kBundlePath = @"js/RNTesterApp.ios";
 #endif
 
   self.reactNativeFactory = [[RCTReactNativeFactory alloc] initWithDelegate:self releaseLevel:[self releaseLevel]];
+
+  // Launch with `-RNLayoutReadsFix YES` to switch. The factory already set the overrides for the
+  // release level, so they are replaced with the same Stable ones plus this flag.
+  if ([[NSUserDefaults standardUserDefaults] boolForKey:@"RNLayoutReadsFix"]) {
+    facebook::react::ReactNativeFeatureFlags::dangerouslyForceOverride(
+        std::make_unique<AnimatedPropsInLayoutReadsFlags>());
+  }
 
   auto *windowScene = (UIWindowScene *)scene;
   self.window = [[UIWindow alloc] initWithWindowScene:windowScene];

@@ -24,6 +24,9 @@ import com.facebook.react.bridge.NativeModule
 import com.facebook.react.bridge.ReactApplicationContext
 import com.facebook.react.common.assets.ReactFontManager
 import com.facebook.react.defaults.DefaultReactHost
+import com.facebook.react.internal.featureflags.ReactNativeFeatureFlags
+import com.facebook.react.internal.featureflags.ReactNativeFeatureFlagsOverrides_RNOSS_Stable_Android
+import com.facebook.react.internal.featureflags.ReactNativeFeatureFlagsProvider
 import com.facebook.react.module.model.ReactModuleInfo
 import com.facebook.react.module.model.ReactModuleInfoProvider
 import com.facebook.react.uiapp.component.MyLegacyViewManager
@@ -128,5 +131,28 @@ internal class RNTesterApplication : Application(), ReactApplication {
     // feature flag overrides applied during React Native startup.
     FBRNTesterEndToEndHelper.initializeConfig(this)
     loadReactNative(this)
+    maybeEnableAnimatedPropsInLayoutReads()
+  }
+
+  // `adb shell setprop debug.rn.layout_reads_fix 1` (or 0) and restart the app to switch.
+  // loadReactNative already set the overrides, so they are replaced with the same Stable ones plus
+  // this flag.
+  private fun maybeEnableAnimatedPropsInLayoutReads() {
+    val enabled =
+        try {
+          val getprop = Runtime.getRuntime().exec(arrayOf("getprop", "debug.rn.layout_reads_fix"))
+          getprop.inputStream.bufferedReader().use { it.readLine() } == "1"
+        } catch (e: Exception) {
+          false
+        }
+    if (!enabled) {
+      return
+    }
+    val stableFlags = ReactNativeFeatureFlagsOverrides_RNOSS_Stable_Android()
+    ReactNativeFeatureFlags.dangerouslyForceOverride(
+        object : ReactNativeFeatureFlagsProvider by stableFlags {
+          override fun enableAnimatedPropsInLayoutReads(): Boolean = true
+        }
+    )
   }
 }
